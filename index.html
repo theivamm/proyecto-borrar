@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>BTS - Landing Page</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Montserrat", sans-serif;
+                background: #0b0b0b;
+                color: #e0e0e0;
+                scroll-behavior: smooth;
+            }
+
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #0b0b0b;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #8b0000;
+                border-radius: 4px;
+            }
+
+            a {
+                color: #ff2a2a;
+                text-decoration: none;
+            }
+            a:hover {
+                text-decoration: underline;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            /* HEADER */
+            header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                background: rgba(11, 11, 11, 0.95);
+                border-bottom: 2px solid #8b0000;
+                z-index: 1000;
+                padding: 15px 0;
+            }
+            header .container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .logo {
+                font-size: 28px;
+                font-weight: 800;
+                color: #ff2a2a;
+                letter-spacing: 2px;
+            }
+            .logo span {
+                color: #fff;
+            }
+            nav a {
+                margin-left: 25px;
+                font-weight: 600;
+                font-size: 14px;
+                color: #ccc;
+                transition: color 0.3s;
+            }
+            nav a:hover {
+                color: #ff2a2a;
+                text-decoration: none;
+            }
+
+            /* HERO */
+            .hero {
+                margin-top: 70px;
+                height: 90vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                background: linear-gradient(
+                    135deg,
+                    #0b0b0b 0%,
+                    #1a0000 50%,
+                    #0b0b0b 100%
+                );
+                position: relative;
+                overflow: hidden;
+            }
+            .hero::before {
+                content: "";
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background:
+                    radial-gradient(
+                        circle at 30% 50%,
+                        rgba(139, 0, 0, 0.15) 0%,
+                        transparent 50%
+                    ),
+                    radial-gradient(
+                        circle at 70% 50%,
+                        rgba(139, 0, 0, 0.1) 0%,
+                        transparent 50%
+                    );
+                animation: pulse 6s ease-in-out infinite alternate;
+            }
+            @keyframes pulse {
+                0% {
+                    transform: scale(1);
+                    opacity: 0.6;
+                }
+                100% {
+                    transform: scale(1.1);
+                    opacity: 1;
+                }
+            }
+            .hero-content {
+                position: relative;
+                z-index: 1;
+            }
+            .hero h1 {
+                font-size: 72px;
+                font-weight: 800;
+                color: #ff2a2a;
+                text-shadow: 0 0 40px rgba(255, 42, 42, 0.4);
+                letter-spacing: 4px;
+            }
+            .hero h1 span {
+                color: #fff;
+            }
+            .hero p {
+                font-size: 20px;
+                color: #aaa;
+                margin: 20px 0 40px;
+                letter-spacing: 6px;
+                text-transform: uppercase;
+            }
+            .btn {
+                display: inline-block;
+                padding: 14px 40px;
+                background: #8b0000;
+                color: #fff;
+                font-weight: 700;
+                border-radius: 4px;
+                transition: all 0.3s;
+                letter-spacing: 2px;
+            }
+            .btn:hover {
+                background: #ff2a2a;
+                transform: translateY(-3px);
+                box-shadow: 0 8px 30px rgba(255, 42, 42, 0.3);
+                text-decoration: none;
+            }
+
+            /* SECCIONES */
+            section {
+                padding: 100px 0;
+            }
+            .section-title {
+                font-size: 40px;
+                font-weight: 800;
+                text-align: center;
+                margin-bottom: 60px;
+                color: #fff;
+            }
+            .section-title span {
+                color: #ff2a2a;
+            }
+
+            /* HISTORIA */
+            #historia {
+                background: #0f0f0f;
+            }
+            .historia-content {
+                max-width: 800px;
+                margin: 0 auto;
+                font-size: 16px;
+                line-height: 1.9;
+                color: #bbb;
+                text-align: center;
+            }
+            .historia-content strong {
+                color: #ff2a2a;
+            }
+
+            /* MIEMBROS */
+            .miembros-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 30px;
+            }
+            .miembro-card {
+                position: relative;
+                border-radius: 12px;
+                overflow: hidden;
+                min-height: 420px;
+                display: flex;
+                align-items: flex-end;
+                background-size: cover;
+                background-position: center;
+                border: 1px solid #222;
+                transition: all 0.3s;
+            }
+            .miembro-card:hover {
+                border-color: #8b0000;
+                transform: translateY(-8px);
+                box-shadow: 0 12px 40px rgba(139, 0, 0, 0.2);
+            }
+            .miembro-card::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.65);
+                transition: background 0.3s;
+            }
+            .miembro-card:hover::after {
+                background: rgba(0, 0, 0, 0.5);
+            }
+            .miembro-card .card-text {
+                position: relative;
+                z-index: 1;
+                padding: 30px 20px;
+                width: 100%;
+            }
+            .miembro-card h3 {
+                color: #fff;
+                font-size: 20px;
+            }
+            .miembro-card .rol {
+                color: #ff2a2a;
+                font-size: 13px;
+                font-weight: 600;
+                margin: 5px 0 10px;
+            }
+            .miembro-card p {
+                color: #ddd;
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            /* CANCIONES */
+            #canciones {
+                background: #0b0b0b;
+            }
+            .canciones-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+                gap: 30px;
+            }
+            .cancion-card {
+                background: #111;
+                border: 1px solid #222;
+                border-radius: 12px;
+                overflow: hidden;
+                transition: border-color 0.3s;
+            }
+            .cancion-card:hover {
+                border-color: #8b0000;
+            }
+            .cancion-card iframe {
+                width: 100%;
+                height: 200px;
+                border: none;
+            }
+            .cancion-info {
+                padding: 15px;
+            }
+            .cancion-info h4 {
+                color: #fff;
+                margin-bottom: 5px;
+            }
+            .cancion-info p {
+                color: #888;
+                font-size: 13px;
+            }
+
+            /* RECITALES */
+            #recitales {
+                background: #0f0f0f;
+            }
+            .recitales-list {
+                max-width: 700px;
+                margin: 0 auto;
+            }
+            .recital-item {
+                display: flex;
+                align-items: center;
+                padding: 20px 25px;
+                background: #111;
+                border: 1px solid #222;
+                border-radius: 10px;
+                margin-bottom: 15px;
+                transition: all 0.3s;
+            }
+            .recital-item:hover {
+                border-color: #8b0000;
+                transform: translateX(8px);
+            }
+            .recital-item .fecha {
+                min-width: 60px;
+                text-align: center;
+                font-weight: 800;
+                color: #ff2a2a;
+                font-size: 14px;
+                line-height: 1.3;
+            }
+            .recital-item .fecha .dia {
+                font-size: 24px;
+                display: block;
+            }
+            .recital-item .info {
+                flex: 1;
+                margin-left: 20px;
+            }
+            .recital-item .info h4 {
+                color: #fff;
+                font-size: 16px;
+            }
+            .recital-item .info p {
+                color: #888;
+                font-size: 13px;
+                margin-top: 3px;
+            }
+            .recital-item .estado {
+                background: #8b0000;
+                color: #fff;
+                padding: 6px 16px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 1px;
+            }
+
+            /* FOOTER */
+            footer {
+                border-top: 2px solid #8b0000;
+                padding: 30px 0;
+                text-align: center;
+                color: #555;
+                font-size: 14px;
+            }
+            footer strong {
+                color: #ff2a2a;
+            }
+
+            /* RESPONSIVE */
+            @media (max-width: 768px) {
+                .hero h1 {
+                    font-size: 42px;
+                }
+                .hero p {
+                    font-size: 14px;
+                    letter-spacing: 3px;
+                }
+                nav a {
+                    margin-left: 12px;
+                    font-size: 12px;
+                }
+                .logo {
+                    font-size: 20px;
+                }
+                .section-title {
+                    font-size: 28px;
+                }
+                .canciones-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="container">
+                <div class="logo">BTS<span>.</span></div>
+                <nav>
+                    <a href="#historia">Historia</a>
+                    <a href="#miembros">Integrantes</a>
+                    <a href="#canciones">Canciones</a>
+                    <a href="#recitales">Recitales</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>BTS<span>.</span></h1>
+                <p>Bangtan Sonyeondan &mdash; Beyond The Scene</p>
+                <a href="#historia" class="btn">Conocer m&aacute;s</a>
+            </div>
+        </section>
+
+        <!-- HISTORIA -->
+        <section id="historia">
+            <div class="container">
+                <h2 class="section-title"><span>//</span> Historia</h2>
+                <div class="historia-content">
+                    <p>
+                        <strong>BTS</strong> (Bangtan Sonyeondan, tambi&eacute;n
+                        conocidos como <strong>Beyond The Scene</strong>) es un
+                        grupo surcoreano formado por
+                        <strong>Big Hit Entertainment</strong> (hoy HYBE) en
+                        <strong>2013</strong>. Debutaron el
+                        <strong>13 de junio de 2013</strong> con el sencillo
+                        <em>"No More Dream"</em> del &aacute;lbum
+                        <em>2 Cool 4 Skool</em>.
+                    </p>
+                    <br />
+                    <p>
+                        Desde sus inicios, BTS se destac&oacute; por abordar
+                        temas como la salud mental, los sue&ntilde;os, la
+                        presi&oacute;n social y el amor propio. Su
+                        trilog&iacute;a
+                        <em>"The Most Beautiful Moment in Life"</em>, la serie
+                        <em>"Wings"</em> y la saga <em>"Love Yourself"</em> los
+                        catapultaron al estrellato mundial.
+                    </p>
+                    <br />
+                    <p>
+                        Con &eacute;xitos como <em>"Dynamite"</em>,
+                        <em>"Butter"</em> y <em>"Boy With Luv"</em>, rompieron
+                        r&eacute;cords globales, lideraron listas de Billboard,
+                        llenaron estadios como el Wembley Stadium y el Rose
+                        Bowl, y se convirtieron en el primer grupo coreano
+                        nominado al Grammy.
+                    </p>
+                    <br />
+                    <p>
+                        M&aacute;s que un grupo musical, BTS es un
+                        fen&oacute;meno cultural que moviliza a millones de
+                        <strong>ARMY</strong> alrededor del mundo, promoviendo
+                        mensajes de esperanza y autenticidad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MIEMBROS -->
+        <section id="miembros">
+            <div class="container">
+                <h2 class="section-title"><span>//</span> Integrantes</h2>
+                <div class="miembros-grid">
+                    <div
+                        class="miembro-card"
+                        style="
+                            background-image: url(&quot;imagenes/rm.jpg&quot;);
+                        "
+                    >
+                        <div class="card-text">
+                            <h3>RM (Kim Namjoon)</h3>
+                            <div class="rol">
+                                L&iacute;der &middot; Rapero &middot; Productor
+                            </div>
+                            <p>
+                                Nacido el 12 de septiembre de 1994. L&iacute;der
+                                del grupo, conocido por su inteligencia,
+                                habilidad l&iacute;rica y fluidez en
+                                ingl&eacute;s. Ha lanzado mixtapes como
+                                <em>mono.</em> y <em>Indigo</em>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="miembro-card"
+                        style="
+                            background-image: url(&quot;imagenes/jin.jpg&quot;);
+                        "
+                    >
+                        <div class="card-text">
+                            <h3>Jin (Kim Seokjin)</h3>
+                            <div class="rol">
+                                Vocalista &middot; Bailar&iacute;n
+                            </div>
+                            <p>
+                                Nacido el 4 de diciembre de 1992. Conocido como
+                                "Worldwide Handsome", destaca por su poderosa
+                                voz y carisma. Su sencillo solista
+                                <em>"The Astronaut"</em> fue un &eacute;xito
+                                global.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="miembro-card"
+                        style="
+                            background-image: url(&quot;imagenes/suga.jpg&quot;);
+                        "
+                    >
+                        <div class="card-text">
+                            <h3>Suga (Min Yoongi)</h3>
+                            <div class="rol">
+                                Rapero &middot; Compositor &middot; Productor
+                            </div>
+                            <p>
+                                Nacido el 9 de marzo de 1993. Productor
+                                prol&iacute;fico, ha trabajado con artistas
+                                internacionales bajo su alias Agust D. Sus
+                                letras profundas abordan salud mental y lucha
+                                personal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="miembro-card"
+                        style="
+                            background-image: url(&quot;imagenes/jhope.jpg&quot;);
+                        "
+                    >
+                        <div class="card-text">
+                            <h3>J-Hope (Jung Hoseok)</h3>
+                            <div class="rol">
+                                Bailar&iacute;n &middot; Rapero &middot;
+                                Core&oacute;grafo
+                            </div>
+                            <p>
+                                Nacido el 18 de febrero de 1994. El sol radiante
+                                del grupo, experto en street dance. Su
+                                &aacute;lbum
+                                <em>Jack In The Box</em> mostr&oacute; su
+                                versatilidad art&iacute;stica.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="miembro-card"
+                        style="
+                            background-image: url(&quot;imagenes/jimin.jpg&quot;);
+                        "
+                    >
+                        <div class="card-text">
+                            <h3>Jimin (Park Jimin)</h3>
+                            <div class="rol">
+                                Vocalista &middot; Bailar&iacute;n
+                            </div>
+                            <p>
+                                Nacido el 13 de octubre de 1995. Reconocido por
+                                su voz dulce y sus movimientos gr&aacute;ciles.
+                                Su debut solista
+                                <em>"Like Crazy"</em> rompi&oacute;
+                                r&eacute;cords en Billboard.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="miembro-card"
+                        style="
+                            background-image: url(&quot;imagenes/v.jpg&quot;);
+                        "
+                    >
+                        <div class="card-text">
+                            <h3>V (Kim Taehyung)</h3>
+                            <div class="rol">
+                                Vocalista &middot; Bailar&iacute;n &middot;
+                                Actor
+                            </div>
+                            <p>
+                                Nacido el 30 de diciembre de 1995. Su profunda
+                                voz de bar&iacute;tono y carisma esc&eacute;nico
+                                lo distinguen. Ha incursionado en la
+                                actuaci&oacute;n y lanzado
+                                <em>"Layover"</em> como solista.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="miembro-card"
+                        style="
+                            background-image: url(&quot;imagenes/jungkook.jpg&quot;);
+                        "
+                    >
+                        <div class="card-text">
+                            <h3>Jungkook (Jeon Jungkook)</h3>
+                            <div class="rol">
+                                Vocalista &middot; Bailar&iacute;n &middot;
+                                Maknae
+                            </div>
+                            <p>
+                                Nacido el 1 de septiembre de 1997. El maknae
+                                (menor) del grupo, conocido como "Golden Maknae"
+                                por sobresalir en todo. Su &aacute;lbum
+                                <em>GOLDEN</em> fue un fen&oacute;meno mundial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CANCIONES -->
+        <section id="canciones">
+            <div class="container">
+                <h2 class="section-title"><span>//</span> Canciones</h2>
+                <div class="canciones-grid">
+                    <div class="cancion-card">
+                        <iframe
+                            src="https://www.youtube.com/embed/gdZLi9oWNZg"
+                            allowfullscreen
+                        ></iframe>
+                        <div class="cancion-info">
+                            <h4>Dynamite</h4>
+                            <p>2020 &middot; Primer #1 en Billboard Hot 100</p>
+                        </div>
+                    </div>
+
+                    <div class="cancion-card">
+                        <iframe
+                            src="https://www.youtube.com/embed/WMweEpGlu_U"
+                            allowfullscreen
+                        ></iframe>
+                        <div class="cancion-info">
+                            <h4>Butter</h4>
+                            <p>
+                                2021 &middot; R&eacute;cord de vistas en YouTube
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cancion-card">
+                        <iframe
+                            src="https://www.youtube.com/embed/XsX3ATcudF4"
+                            allowfullscreen
+                        ></iframe>
+                        <div class="cancion-info">
+                            <h4>Boy With Luv (ft. Halsey)</h4>
+                            <p>
+                                2019 &middot; &Eacute;xito global multi-platino
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cancion-card">
+                        <iframe
+                            src="https://www.youtube.com/embed/7C2z4GqqS5E"
+                            allowfullscreen
+                        ></iframe>
+                        <div class="cancion-info">
+                            <h4>Fake Love</h4>
+                            <p>
+                                2018 &middot; Primer #1 en World Digital Songs
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cancion-card">
+                        <iframe
+                            src="https://www.youtube.com/embed/mPVDGOVjFvM"
+                            allowfullscreen
+                        ></iframe>
+                        <div class="cancion-info">
+                            <h4>MIC Drop (Steve Aoki Remix)</h4>
+                            <p>
+                                2017 &middot; Colaboraci&oacute;n internacional
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cancion-card">
+                        <iframe
+                            src="https://www.youtube.com/embed/AL7Rg6_kofI"
+                            allowfullscreen
+                        ></iframe>
+                        <div class="cancion-info">
+                            <h4>IDOL</h4>
+                            <p>
+                                2018 &middot; Celebraci&oacute;n de la cultura
+                                coreana
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECITALES -->
+        <section id="recitales">
+            <div class="container">
+                <h2 class="section-title">
+                    <span>//</span> Pr&oacute;ximos Recitales
+                </h2>
+                <div class="recitales-list">
+                    <div class="recital-item">
+                        <div class="fecha"><span class="dia">15</span> JUL</div>
+                        <div class="info">
+                            <h4>Seoul Olympic Stadium</h4>
+                            <p>Se&uacute;l, Corea del Sur</p>
+                        </div>
+                        <span class="estado">Pr&oacute;ximamente</span>
+                    </div>
+
+                    <div class="recital-item">
+                        <div class="fecha"><span class="dia">22</span> AGO</div>
+                        <div class="info">
+                            <h4>SoFi Stadium</h4>
+                            <p>Los &Aacute;ngeles, EE.UU.</p>
+                        </div>
+                        <span class="estado">Pr&oacute;ximamente</span>
+                    </div>
+
+                    <div class="recital-item">
+                        <div class="fecha"><span class="dia">06</span> SEP</div>
+                        <div class="info">
+                            <h4>Estadio Azteca</h4>
+                            <p>Ciudad de M&eacute;xico, M&eacute;xico</p>
+                        </div>
+                        <span class="estado">Pr&oacute;ximamente</span>
+                    </div>
+
+                    <div class="recital-item">
+                        <div class="fecha"><span class="dia">19</span> OCT</div>
+                        <div class="info">
+                            <h4>Wembley Stadium</h4>
+                            <p>Londres, Reino Unido</p>
+                        </div>
+                        <span class="estado">Pr&oacute;ximamente</span>
+                    </div>
+
+                    <div class="recital-item">
+                        <div class="fecha"><span class="dia">12</span> DIC</div>
+                        <div class="info">
+                            <h4>Tokyo Dome</h4>
+                            <p>Tokio, Jap&oacute;n</p>
+                        </div>
+                        <span class="estado">Pr&oacute;ximamente</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>
+                    Hecho con &hearts; por <strong>ARMY</strong> &mdash; BTS
+                    Landing Page &copy; 2026
+                </p>
+            </div>
+        </footer>
+    </body>
+</html>
